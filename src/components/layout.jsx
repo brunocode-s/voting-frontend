@@ -1,6 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
-import Sidebar from './sideBar';
+import Sidebar from './sidebar';
 
 const LayoutContainer = styled.div`
   display: flex;
