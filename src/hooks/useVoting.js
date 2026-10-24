@@ -1,12 +1,12 @@
-import { useState, useEffect, useCallback } from 'react';
-import { api } from '../service/api';
-import BiometricService from '../service/biometricService'
+import { useState, useEffect, useCallback } from "react";
+import { api } from "../service/api";
+import BiometricService from "../service/biometricService";
 
 export const useVoting = (
   currentView,
   electionId,
   positionId,
-  hasVotedInitial = false
+  hasVotedInitial = false,
 ) => {
   const [candidates, setCandidates] = useState([]);
   const [selectedCandidate, setSelectedCandidate] = useState(null);
@@ -16,19 +16,19 @@ export const useVoting = (
   const [keystrokes, setKeystrokes] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
-  
+
   // Biometric states
   const [requiresBiometric, setRequiresBiometric] = useState(false);
   const [biometricVerified, setBiometricVerified] = useState(false);
   const [biometricAvailable, setBiometricAvailable] = useState(false);
   const [verifyingBiometric, setVerifyingBiometric] = useState(false);
 
-    // ✅ DEFINE CALLBACK FIRST
+  // ✅ DEFINE CALLBACK FIRST
   const checkVotingRequirements = useCallback(async () => {
     try {
       const response = await fetch(
         `/api/voting/check-requirements/${electionId}`,
-        { credentials: 'include' }
+        { credentials: "include" },
       );
 
       if (response.ok) {
@@ -38,18 +38,18 @@ export const useVoting = (
 
         if (data.needs_biometric_setup) {
           setError(
-            'Biometric authentication required. Please set it up in your profile.'
+            "Biometric authentication required. Please set it up in your profile.",
           );
         }
       }
     } catch (err) {
-      console.error('Failed to check voting requirements:', err);
+      console.error("Failed to check voting requirements:", err);
     }
   }, [electionId]);
 
   /* Load candidates and check voting requirements */
   useEffect(() => {
-    if (currentView !== 'vote') return;
+    if (currentView !== "vote") return;
 
     loadCandidates();
     checkVotingRequirements();
@@ -58,26 +58,24 @@ export const useVoting = (
 
   /* Track behavior only while voting */
   useEffect(() => {
-    if (currentView !== 'vote' || hasVoted) return;
+    if (currentView !== "vote" || hasVoted) return;
 
-    const handleMouseMove = () =>
-      setMouseMovements(prev => prev + 1);
+    const handleMouseMove = () => setMouseMovements((prev) => prev + 1);
 
-    const handleKeyPress = () =>
-      setKeystrokes(prev => prev + 1);
+    const handleKeyPress = () => setKeystrokes((prev) => prev + 1);
 
-    window.addEventListener('mousemove', handleMouseMove);
-    window.addEventListener('keypress', handleKeyPress);
+    window.addEventListener("mousemove", handleMouseMove);
+    window.addEventListener("keypress", handleKeyPress);
 
     return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('keypress', handleKeyPress);
+      window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("keypress", handleKeyPress);
     };
   }, [currentView, hasVoted]);
 
   /* Load candidates and check voting requirements */
   useEffect(() => {
-    if (currentView !== 'vote') return;
+    if (currentView !== "vote") return;
 
     loadCandidates();
     checkVotingRequirements();
@@ -91,27 +89,27 @@ export const useVoting = (
 
   const checkBiometricAvailability = async () => {
     try {
-      const available = await BiometricService.isPlatformAuthenticatorAvailable();
+      const available =
+        await BiometricService.isPlatformAuthenticatorAvailable();
       setBiometricAvailable(available);
     } catch (err) {
-      console.error('Biometric check failed:', err);
+      console.error("Biometric check failed:", err);
       setBiometricAvailable(false);
     }
   };
-
 
   const loadCandidates = async () => {
     try {
       const data = await api.getCandidates();
       setCandidates(data?.candidates || []);
     } catch {
-      setError('Failed to load candidates');
+      setError("Failed to load candidates");
     }
   };
 
   const handleBiometricVerification = async () => {
     if (!biometricAvailable) {
-      setError('Biometric authentication not available on this device');
+      setError("Biometric authentication not available on this device");
       return false;
     }
 
@@ -120,19 +118,19 @@ export const useVoting = (
 
     try {
       const result = await BiometricService.verifyForVoting();
-      
+
       if (result.success) {
         setBiometricVerified(true);
         return true;
       } else {
-        setError(result.error || 'Biometric verification failed');
+        setError(result.error || "Biometric verification failed");
         return false;
       }
     } catch (err) {
-      if (err.message.includes('cancelled')) {
-        setError('Biometric verification cancelled. Please try again.');
+      if (err.message.includes("cancelled")) {
+        setError("Biometric verification cancelled. Please try again.");
       } else {
-        setError(err.message || 'Biometric verification failed');
+        setError(err.message || "Biometric verification failed");
       }
       return false;
     } finally {
@@ -177,11 +175,11 @@ export const useVoting = (
       if (response.fraud_check?.is_flagged) {
         alert(
           `Vote submitted but flagged for review.\n\n` +
-          `Risk Level: ${response.fraud_check.risk_level}`
+            `Risk Level: ${response.fraud_check.risk_level}`,
         );
       }
     } catch (err) {
-      setError(err.message || 'Failed to cast vote');
+      setError(err.message || "Failed to cast vote");
     } finally {
       setLoading(false);
     }

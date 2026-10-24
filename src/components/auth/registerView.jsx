@@ -1,9 +1,17 @@
-import React, { useState } from 'react';
-import { AlertCircle, Eye, EyeOff, CheckCircle, Info } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import styled from 'styled-components';
-import PhoneInput from 'react-phone-number-input';
-import 'react-phone-number-input/style.css';
+import React, { useState } from "react";
+import {
+  AlertCircle,
+  Eye,
+  EyeOff,
+  CheckCircle,
+  Info,
+  Shield,
+  IdCard,
+} from "lucide-react";
+import { Link } from "react-router-dom";
+import styled from "styled-components";
+import PhoneInput from "react-phone-number-input";
+import "react-phone-number-input/style.css";
 import {
   PageContainer,
   Card,
@@ -13,14 +21,13 @@ import {
   Label,
   Input,
   Button,
-} from '../../styles/StyledComponents';
-import SuccessModal from '../successModal';
+} from "../../styles/StyledComponents";
+import SuccessModal from "../successModal";
 
 const StyledLink = styled(Link)`
   color: #2563eb;
   text-decoration: none;
   font-size: 0.875rem;
-  
   &:hover {
     text-decoration: underline;
   }
@@ -31,7 +38,6 @@ const PasswordInputWrapper = styled.div`
   display: flex;
   align-items: center;
 `;
-
 const PasswordToggle = styled.button`
   position: absolute;
   right: 12px;
@@ -43,11 +49,9 @@ const PasswordToggle = styled.button`
   align-items: center;
   padding: 4px;
   z-index: 10;
-  
   &:hover {
     color: #374151;
   }
-  
   &:disabled {
     cursor: not-allowed;
     opacity: 0.5;
@@ -61,29 +65,24 @@ const StyledPhoneInput = styled(PhoneInput)`
     border-radius: 8px;
     font-size: 1rem;
     width: 100%;
-    
     &:focus {
       outline: none;
       border-color: #2563eb;
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
     }
-    
     &:disabled {
-      background-color: #f3f4f6;
+      background: #f3f4f6;
       cursor: not-allowed;
     }
   }
-  
   .PhoneInputCountry {
     margin-right: 8px;
   }
-  
   .PhoneInputCountrySelect {
     padding: 8px;
     border: 1px solid #d1d5db;
     border-radius: 8px;
     cursor: pointer;
-    
     &:focus {
       outline: none;
       border-color: #2563eb;
@@ -98,31 +97,42 @@ const PasswordStrengthBar = styled.div`
   margin-top: 8px;
   overflow: hidden;
 `;
-
 const PasswordStrengthFill = styled.div`
   height: 100%;
-  transition: width 0.3s ease, background-color 0.3s ease;
-  width: ${props => props.strength}%;
-  background-color: ${props => {
-    if (props.strength < 33) return '#ef4444';
-    if (props.strength < 66) return '#f59e0b';
-    return '#10b981';
+  transition:
+    width 0.3s ease,
+    background-color 0.3s ease;
+  width: ${(p) => p.strength}%;
+  background-color: ${(p) => {
+    if (p.strength < 33) return "#ef4444";
+    if (p.strength < 66) return "#f59e0b";
+    return "#10b981";
   }};
 `;
-
 const PasswordStrengthText = styled.p`
   font-size: 0.75rem;
   margin-top: 4px;
-  color: ${props => {
-    if (props.strength < 33) return '#ef4444';
-    if (props.strength < 66) return '#f59e0b';
-    return '#10b981';
+  color: ${(p) => {
+    if (p.strength < 33) return "#ef4444";
+    if (p.strength < 66) return "#f59e0b";
+    return "#10b981";
   }};
 `;
 
 const InfoBox = styled.div`
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
+  background: ${(p) =>
+    p.type === "warning"
+      ? "#fef3c7"
+      : p.type === "success"
+        ? "#f0fdf4"
+        : "#eff6ff"};
+  border: 1px solid
+    ${(p) =>
+      p.type === "warning"
+        ? "#fde68a"
+        : p.type === "success"
+          ? "#86efac"
+          : "#bfdbfe"};
   border-radius: 8px;
   padding: 16px;
   margin-bottom: 24px;
@@ -130,124 +140,174 @@ const InfoBox = styled.div`
   gap: 12px;
   align-items: start;
 `;
-
-const InfoIcon = styled(Info)`
-  color: #2563eb;
-  flex-shrink: 0;
-  margin-top: 2px;
-`;
-
 const InfoText = styled.div`
   font-size: 0.875rem;
-  color: #1e40af;
+  color: ${(p) =>
+    p.type === "warning"
+      ? "#92400e"
+      : p.type === "success"
+        ? "#166534"
+        : "#1e40af"};
   line-height: 1.5;
 `;
 
-const RegisterView = ({ registerForm, setRegisterForm, handleRegister, loading, error, setError }) => {
+const SectionDivider = styled.div`
+  display: flex;
+  align-items: center;
+  margin: 2rem 0 1.5rem;
+  &::before {
+    content: "";
+    flex: 1;
+    border-bottom: 2px solid #e5e7eb;
+  }
+  span {
+    padding: 0 1rem;
+    font-weight: 600;
+    color: #374151;
+    font-size: 0.875rem;
+  }
+  &::after {
+    content: "";
+    flex: 1;
+    border-bottom: 2px solid #e5e7eb;
+  }
+`;
+
+const RequiredBadge = styled.span`
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-left: 8px;
+`;
+const OptionalBadge = styled.span`
+  background: #d1fae5;
+  color: #065f46;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-left: 8px;
+`;
+
+const RegisterView = ({
+  registerForm,
+  setRegisterForm,
+  handleRegister,
+  loading,
+  error,
+  setError,
+}) => {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [passwordStrength, setPasswordStrength] = useState(0);
   const [validationErrors, setValidationErrors] = useState({});
   const [showSuccess, setShowSuccess] = useState(false);
-  const [generatedVoterID, setGeneratedVoterID] = useState('');
-  const [phoneNumber, setPhoneNumber] = useState('');
-  const [registeredEmail, setRegisteredEmail] = useState('');
+  const [generatedVoterID, setGeneratedVoterID] = useState("");
+  const [phoneNumber, setPhoneNumber] = useState("");
+  const [registeredEmail, setRegisteredEmail] = useState("");
 
-  // Calculate password strength
-  const calculatePasswordStrength = (password) => {
-    let strength = 0;
-    if (password.length >= 8) strength += 25;
-    if (password.length >= 12) strength += 10;
-    if (/[a-z]/.test(password)) strength += 15;
-    if (/[A-Z]/.test(password)) strength += 15;
-    if (/[0-9]/.test(password)) strength += 15;
-    if (/[^a-zA-Z0-9]/.test(password)) strength += 20;
-    return Math.min(strength, 100);
+  // NIN fields (optional at registration — required later to vote)
+  const [ninNumber, setNinNumber] = useState("");
+
+  const [includeNIN, setIncludeNIN] = useState(false);
+
+  const calculatePasswordStrength = (pw) => {
+    let s = 0;
+    if (pw.length >= 8) s += 25;
+    if (pw.length >= 12) s += 10;
+    if (/[a-z]/.test(pw)) s += 15;
+    if (/[A-Z]/.test(pw)) s += 15;
+    if (/[0-9]/.test(pw)) s += 15;
+    if (/[^a-zA-Z0-9]/.test(pw)) s += 20;
+    return Math.min(s, 100);
   };
 
-  const getPasswordStrengthLabel = (strength) => {
-    if (strength < 33) return 'Weak';
-    if (strength < 66) return 'Medium';
-    return 'Strong';
-  };
+  const getStrengthLabel = (s) =>
+    s < 33 ? "Weak" : s < 66 ? "Medium" : "Strong";
 
   const handlePasswordChange = (e) => {
-    const password = e.target.value;
-    setRegisterForm({...registerForm, password});
-    setPasswordStrength(calculatePasswordStrength(password));
-    
-    // Clear password mismatch error when typing
-    if (validationErrors.confirmPassword) {
-      setValidationErrors({...validationErrors, confirmPassword: ''});
-    }
+    const pw = e.target.value;
+    setRegisterForm({ ...registerForm, password: pw });
+    setPasswordStrength(calculatePasswordStrength(pw));
+    if (validationErrors.confirmPassword)
+      setValidationErrors((p) => ({ ...p, confirmPassword: "" }));
   };
 
   const handleConfirmPasswordChange = (e) => {
-    const confirmPassword = e.target.value;
-    setRegisterForm({...registerForm, confirmPassword});
-    
-    // Validate password match in real-time
-    if (confirmPassword && confirmPassword !== registerForm.password) {
-      setValidationErrors({...validationErrors, confirmPassword: 'Passwords do not match'});
-    } else {
-      setValidationErrors({...validationErrors, confirmPassword: ''});
-    }
+    const pw = e.target.value;
+    setRegisterForm({ ...registerForm, confirmPassword: pw });
+    setValidationErrors((p) => ({
+      ...p,
+      confirmPassword:
+        pw && pw !== registerForm.password ? "Passwords do not match" : "",
+    }));
   };
 
   const handlePhoneChange = (value) => {
-    setPhoneNumber(value || '');
-    setRegisterForm({...registerForm, phoneNumber: value || ''});
+    setPhoneNumber(value || "");
+    setRegisterForm({ ...registerForm, phoneNumber: value || "" });
+  };
+
+  const validateNIN = () => {
+    if (!includeNIN || !ninNumber) return true;
+    const errors = { ...validationErrors };
+    if (!/^\d{11}$/.test(ninNumber)) {
+      errors.nin = "NIN must be exactly 11 digits";
+      setValidationErrors(errors);
+      return false;
+    }
+
+    delete errors.nin;
+    delete errors.dob;
+    setValidationErrors(errors);
+    return true;
   };
 
   const validateForm = () => {
-    const errors = {};
+    const e = {};
+    if (!registerForm.fullName || registerForm.fullName.trim().length < 3)
+      e.fullName = "Full name must be at least 3 characters";
 
-    // Full name validation
-    if (!registerForm.fullName || registerForm.fullName.trim().length < 3) {
-      errors.fullName = 'Full name must be at least 3 characters';
-    }
-
-    // Email validation
+    // Generic email — no domain restriction
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!registerForm.email) {
-      errors.email = 'Email is required';
-    } else if (!emailRegex.test(registerForm.email)) {
-      errors.email = 'Please enter a valid email address';
-    }
+    if (!registerForm.email) e.email = "Email is required";
+    else if (!emailRegex.test(registerForm.email))
+      e.email = "Please enter a valid email address";
 
-    // Password validation
-    if (!registerForm.password) {
-      errors.password = 'Password is required';
-    } else if (registerForm.password.length < 8) {
-      errors.password = 'Password must be at least 8 characters';
-    } else if (!/(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/.test(registerForm.password)) {
-      errors.password = 'Password must contain uppercase, lowercase, and number';
-    }
+    if (!registerForm.password) e.password = "Password is required";
+    else if (registerForm.password.length < 8)
+      e.password = "Password must be at least 8 characters";
+    else if (!/(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/.test(registerForm.password))
+      e.password = "Password must contain uppercase, lowercase, and a number";
 
-    // Confirm password validation
-    if (!registerForm.confirmPassword) {
-      errors.confirmPassword = 'Please confirm your password';
-    } else if (registerForm.password !== registerForm.confirmPassword) {
-      errors.confirmPassword = 'Passwords do not match';
-    }
+    if (!registerForm.confirmPassword)
+      e.confirmPassword = "Please confirm your password";
+    else if (registerForm.password !== registerForm.confirmPassword)
+      e.confirmPassword = "Passwords do not match";
 
-    setValidationErrors(errors);
-    return Object.keys(errors).length === 0;
+    setValidationErrors(e);
+    return Object.keys(e).length === 0 && validateNIN();
   };
 
   const handleSubmit = async () => {
     if (!validateForm()) return;
-  
-    const result = await handleRegister();
-  
-    // FIX: Check the correct response structure
-    if (result && result.user && result.user.voter_id) {
+
+    const registrationData = {
+      ...registerForm,
+      nin: includeNIN && ninNumber ? ninNumber : null,
+    };
+
+    const result = await handleRegister(registrationData);
+
+    if (result?.user?.voter_id) {
       setGeneratedVoterID(result.user.voter_id);
       setRegisteredEmail(result.user.email);
       setShowSuccess(true);
-      setError(null); // Clear any errors
-    } else if (result && result.voter_id) {
-      // Fallback in case voter_id is at top level
+      setError(null);
+    } else if (result?.voter_id) {
       setGeneratedVoterID(result.voter_id);
       setRegisteredEmail(registerForm.email);
       setShowSuccess(true);
@@ -255,45 +315,57 @@ const RegisterView = ({ registerForm, setRegisterForm, handleRegister, loading, 
     }
   };
 
-
   return (
     <>
       <PageContainer>
         <Card>
-          <Title style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
-              Voter Registration
-            </Title>
+          <Title style={{ textAlign: "center", marginBottom: "1.5rem" }}>
+            Voter Registration
+          </Title>
 
-            <InfoBox>
-              <InfoIcon size={20} />
-              <InfoText>
-                <strong>Email Verification Required:</strong> After registration, you'll receive a 
-                verification email. Click the link to verify your FUOYE email address and activate your account.
-              </InfoText>
-            </InfoBox>
+          <InfoBox>
+            <Info
+              size={20}
+              color="#2563eb"
+              style={{ flexShrink: 0, marginTop: 2 }}
+            />
+            <InfoText>
+              <strong>Two steps to vote:</strong> (1) Verify your email after
+              registering, then (2) verify your NIN in your profile. Both are
+              required before you can cast a ballot.
+            </InfoText>
+          </InfoBox>
 
-            {error && (
-              <Alert type="error">
-                <AlertCircle size={20} />
-                <span>{error}</span>
-              </Alert>
-            )}
+          {error && (
+            <Alert type="error">
+              <AlertCircle size={20} />
+              <span>{error}</span>
+            </Alert>
+          )}
 
+          {/* ── Full name ──────────────────────────────────────────── */}
           <FormGroup>
             <Label>Full Name *</Label>
             <Input
               type="text"
               value={registerForm.fullName}
-              onChange={(e) => setRegisterForm({...registerForm, fullName: e.target.value})}
+              onChange={(e) =>
+                setRegisterForm({ ...registerForm, fullName: e.target.value })
+              }
               placeholder="Enter your full name"
               disabled={loading}
-              style={{ borderColor: validationErrors.fullName ? '#ef4444' : undefined }}
+              style={{
+                borderColor: validationErrors.fullName ? "#ef4444" : undefined,
+              }}
             />
             {validationErrors.fullName && (
-              <PasswordStrengthText strength={0}>{validationErrors.fullName}</PasswordStrengthText>
+              <PasswordStrengthText strength={0}>
+                {validationErrors.fullName}
+              </PasswordStrengthText>
             )}
           </FormGroup>
 
+          {/* ── Email ──────────────────────────────────────────────── */}
           <FormGroup>
             <Label>Email Address *</Label>
             <Input
@@ -301,32 +373,43 @@ const RegisterView = ({ registerForm, setRegisterForm, handleRegister, loading, 
               value={registerForm.email}
               onChange={(e) => {
                 const email = e.target.value;
-                setRegisterForm({...registerForm, email});
-                
-                // Real-time domain validation
-                if (email && !email.endsWith('@fuoye.edu.ng')) {
-                  setValidationErrors({
-                    ...validationErrors, 
-                    email: 'Email must be @fuoye.edu.ng (FUOYE domain only)'
-                  });
-                } else {
-                  setValidationErrors({...validationErrors, email: ''});
-                }
+                setRegisterForm({ ...registerForm, email });
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                setValidationErrors((p) => ({
+                  ...p,
+                  email:
+                    email && !emailRegex.test(email)
+                      ? "Please enter a valid email address"
+                      : "",
+                }));
               }}
-              placeholder="your.email@fuoye.edu.ng"
+              placeholder="your@email.com"
               disabled={loading}
-              style={{ borderColor: validationErrors.email ? '#ef4444' : undefined }}
+              style={{
+                borderColor: validationErrors.email ? "#ef4444" : undefined,
+              }}
             />
             {validationErrors.email && (
-              <PasswordStrengthText strength={0}>{validationErrors.email}</PasswordStrengthText>
+              <PasswordStrengthText strength={0}>
+                {validationErrors.email}
+              </PasswordStrengthText>
             )}
-            <PasswordStrengthText strength={100} style={{ color: '#6b7280', marginTop: '4px' }}>
-              ✓ Only FUOYE emails (@fuoye.edu.ng) are allowed
+            <PasswordStrengthText
+              strength={100}
+              style={{ color: "#6b7280", marginTop: 4 }}
+            >
+              Used for account verification and recovery
             </PasswordStrengthText>
           </FormGroup>
 
+          {/* ── Phone ──────────────────────────────────────────────── */}
           <FormGroup>
-            <Label>Phone Number (Optional)</Label>
+            <Label>
+              Phone Number{" "}
+              <span style={{ fontWeight: 400, color: "#6b7280" }}>
+                (Optional — for account recovery)
+              </span>
+            </Label>
             <StyledPhoneInput
               international
               defaultCountry="NG"
@@ -335,23 +418,23 @@ const RegisterView = ({ registerForm, setRegisterForm, handleRegister, loading, 
               disabled={loading}
               placeholder="Enter phone number"
             />
-            <PasswordStrengthText strength={100} style={{ color: '#6b7280', marginTop: '4px' }}>
-              Optional: For account recovery and notifications
-            </PasswordStrengthText>
           </FormGroup>
 
+          {/* ── Password ───────────────────────────────────────────── */}
           <FormGroup>
             <Label>Password *</Label>
             <PasswordInputWrapper>
               <Input
-                type={showPassword ? 'text' : 'password'}
+                type={showPassword ? "text" : "password"}
                 value={registerForm.password}
                 onChange={handlePasswordChange}
                 placeholder="Enter a strong password"
                 disabled={loading}
-                style={{ 
-                  paddingRight: '45px',
-                  borderColor: validationErrors.password ? '#ef4444' : undefined 
+                style={{
+                  paddingRight: 45,
+                  borderColor: validationErrors.password
+                    ? "#ef4444"
+                    : undefined,
                 }}
               />
               <PasswordToggle
@@ -368,30 +451,32 @@ const RegisterView = ({ registerForm, setRegisterForm, handleRegister, loading, 
                   <PasswordStrengthFill strength={passwordStrength} />
                 </PasswordStrengthBar>
                 <PasswordStrengthText strength={passwordStrength}>
-                  Password Strength: {getPasswordStrengthLabel(passwordStrength)}
+                  Password Strength: {getStrengthLabel(passwordStrength)}
                 </PasswordStrengthText>
               </>
             )}
             {validationErrors.password && (
-              <PasswordStrengthText strength={0}>{validationErrors.password}</PasswordStrengthText>
+              <PasswordStrengthText strength={0}>
+                {validationErrors.password}
+              </PasswordStrengthText>
             )}
-            <PasswordStrengthText strength={100} style={{ color: '#6b7280', marginTop: '4px' }}>
-              Must be at least 8 characters with uppercase, lowercase, and number
-            </PasswordStrengthText>
           </FormGroup>
 
+          {/* ── Confirm password ───────────────────────────────────── */}
           <FormGroup>
             <Label>Confirm Password *</Label>
             <PasswordInputWrapper>
               <Input
-                type={showConfirmPassword ? 'text' : 'password'}
-                value={registerForm.confirmPassword || ''}
+                type={showConfirmPassword ? "text" : "password"}
+                value={registerForm.confirmPassword || ""}
                 onChange={handleConfirmPasswordChange}
                 placeholder="Re-enter your password"
                 disabled={loading}
-                style={{ 
-                  paddingRight: '45px',
-                  borderColor: validationErrors.confirmPassword ? '#ef4444' : undefined 
+                style={{
+                  paddingRight: 45,
+                  borderColor: validationErrors.confirmPassword
+                    ? "#ef4444"
+                    : undefined,
                 }}
               />
               <PasswordToggle
@@ -403,21 +488,135 @@ const RegisterView = ({ registerForm, setRegisterForm, handleRegister, loading, 
               </PasswordToggle>
             </PasswordInputWrapper>
             {validationErrors.confirmPassword && (
-              <PasswordStrengthText strength={0}>{validationErrors.confirmPassword}</PasswordStrengthText>
-            )}
-            {registerForm.confirmPassword && !validationErrors.confirmPassword && 
-             registerForm.password === registerForm.confirmPassword && (
-              <PasswordStrengthText strength={100}>
-                ✓ Passwords match
+              <PasswordStrengthText strength={0}>
+                {validationErrors.confirmPassword}
               </PasswordStrengthText>
             )}
+            {registerForm.confirmPassword &&
+              !validationErrors.confirmPassword &&
+              registerForm.password === registerForm.confirmPassword && (
+                <PasswordStrengthText strength={100}>
+                  ✓ Passwords match
+                </PasswordStrengthText>
+              )}
           </FormGroup>
 
+          {/* ── NIN section ────────────────────────────────────────── */}
+          <SectionDivider>
+            <span>Identity Verification</span>
+          </SectionDivider>
+
+          <InfoBox type="warning">
+            <Shield
+              size={20}
+              style={{ color: "#d97706", flexShrink: 0, marginTop: 2 }}
+            />
+            <InfoText type="warning">
+              <strong>NIN is required to vote.</strong> You can register now and
+              verify your NIN later in your profile — but you won't be able to
+              cast a ballot until it's verified. Verifying now speeds things up.
+            </InfoText>
+          </InfoBox>
+
+          <FormGroup>
+            <label
+              style={{
+                display: "flex",
+                alignItems: "center",
+                cursor: "pointer",
+              }}
+            >
+              <input
+                type="checkbox"
+                checked={includeNIN}
+                onChange={(e) => setIncludeNIN(e.target.checked)}
+                disabled={loading}
+                style={{ marginRight: 8, cursor: "pointer" }}
+              />
+              <span style={{ fontSize: ".875rem", color: "#374151" }}>
+                Verify my NIN now
+                <OptionalBadge>Faster onboarding</OptionalBadge>
+              </span>
+            </label>
+          </FormGroup>
+
+          {includeNIN && (
+            <>
+              <FormGroup>
+                <Label>
+                  National Identification Number (NIN)
+                  <RequiredBadge>Required to vote</RequiredBadge>
+                </Label>
+                <Input
+                  type="text"
+                  inputMode="numeric"
+                  maxLength={11}
+                  value={ninNumber}
+                  onChange={(e) => {
+                    const v = e.target.value.replace(/\D/g, "");
+                    if (v.length <= 11) setNinNumber(v);
+                  }}
+                  placeholder="Enter your 11-digit NIN"
+                  disabled={loading}
+                  style={{
+                    borderColor: validationErrors.nin ? "#ef4444" : undefined,
+                  }}
+                />
+                {validationErrors.nin ? (
+                  <PasswordStrengthText strength={0}>
+                    {validationErrors.nin}
+                  </PasswordStrengthText>
+                ) : (
+                  <PasswordStrengthText
+                    strength={100}
+                    style={{ color: "#6b7280", marginTop: 4 }}
+                  >
+                    {ninNumber.length}/11 digits • encrypted, never displayed
+                  </PasswordStrengthText>
+                )}
+              </FormGroup>
+
+              {/* <FormGroup>
+                <Label>Date of Birth</Label>
+                <Input
+                  type="date"
+                  value={dateOfBirth}
+                  onChange={(e) => setDateOfBirth(e.target.value)}
+                  disabled={loading}
+                  max={new Date().toISOString().split("T")[0]}
+                  style={{
+                    borderColor: validationErrors.dob ? "#ef4444" : undefined,
+                  }}
+                />
+                {validationErrors.dob && (
+                  <PasswordStrengthText strength={0}>
+                    {validationErrors.dob}
+                  </PasswordStrengthText>
+                )}
+                <PasswordStrengthText
+                  strength={100}
+                  style={{ color: "#6b7280", marginTop: 4 }}
+                >
+                  Must match your NIN records
+                </PasswordStrengthText>
+              </FormGroup> */}
+
+              <InfoBox>
+                <IdCard size={16} color="#2563eb" style={{ flexShrink: 0 }} />
+                <InfoText style={{ fontSize: ".75rem" }}>
+                  <strong>Why NIN?</strong> Ensures one person = one vote,
+                  prevents duplicate accounts, and validates your identity
+                  against government records.
+                </InfoText>
+              </InfoBox>
+            </>
+          )}
+
           <Button onClick={handleSubmit} disabled={loading}>
-            {loading ? 'Registering...' : 'Register'}
+            {loading ? "Registering…" : "Register"}
           </Button>
 
-          <div style={{ marginTop: '0.5rem', textAlign: 'center' }}>
+          <div style={{ marginTop: ".5rem", textAlign: "center" }}>
             <StyledLink to="/login">
               Already have an account? Login here
             </StyledLink>
@@ -425,15 +624,12 @@ const RegisterView = ({ registerForm, setRegisterForm, handleRegister, loading, 
         </Card>
       </PageContainer>
 
-      {/* Success Modal */}
       {showSuccess && (
         <SuccessModal
           isOpen={showSuccess}
           email={registeredEmail}
           voterId={generatedVoterID}
-          onClose={() => {
-            setShowSuccess(false);
-          }}
+          onClose={() => setShowSuccess(false)}
         />
       )}
     </>

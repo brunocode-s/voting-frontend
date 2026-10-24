@@ -26,7 +26,7 @@ const SidebarContainer = styled.div`
   top: 0;
   height: 100vh;
   width: ${(props) => (props.$collapsed ? "80px" : "280px")};
-  background: linear-gradient(180deg, #167eea 0%, #164ba2 100%);
+  background: #167eea;
   transition: width 0.3s ease;
   z-index: 1000;
   display: flex;
@@ -64,7 +64,7 @@ const Logo = styled.div`
 const LogoIcon = styled.div`
   width: 40px;
   height: 40px;
-  background: linear-gradient(135deg, #167eea 0%, #164ba2 100%);
+  background: #167eea;
   border-radius: 0.5rem;
   display: flex;
   align-items: center;
@@ -327,7 +327,11 @@ const Sidebar = () => {
           section: "Elections",
           items: [
             { icon: FileText, label: "Manage Elections", path: "/elections" },
-            { icon: BarChart3, label: "Results & Analytics", path: "/results" },
+            {
+              icon: BarChart3,
+              label: "Results & Analytics",
+              path: "/resultsanalytics",
+            },
           ],
         },
         {

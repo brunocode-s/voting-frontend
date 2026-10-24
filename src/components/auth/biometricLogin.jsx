@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react';
-import { Fingerprint, AlertCircle, RefreshCw, Lock } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import styled from 'styled-components';
+import React, { useState, useEffect } from "react";
+import { Fingerprint, AlertCircle, RefreshCw, Lock } from "lucide-react";
+import { Link } from "react-router-dom";
+import styled from "styled-components";
 import {
   PageContainer,
   Card,
@@ -15,9 +15,9 @@ import {
   SpinningIcon,
   IconWrapper,
   DemoBox,
-  DemoText
-} from '../../styles/StyledComponents';
-import BiometricService from '../../service/biometricService';
+  DemoText,
+} from "../../styles/StyledComponents";
+import BiometricService from "../../service/biometricService";
 
 const LoginHeader = styled.div`
   text-align: center;
@@ -29,15 +29,17 @@ const StyledLink = styled(Link)`
   text-decoration: none;
   font-size: 0.875rem;
   font-weight: 500;
-  
+
   &:hover {
     text-decoration: underline;
   }
 `;
 
 const InfoBox = styled.div`
-  background: ${props => props.type === 'biometric' ? '#f0fdf4' : '#eff6ff'};
-  border: 1px solid ${props => props.type === 'biometric' ? '#86efac' : '#bfdbfe'};
+  background: ${(props) =>
+    props.type === "biometric" ? "#f0fdf4" : "#eff6ff"};
+  border: 1px solid
+    ${(props) => (props.type === "biometric" ? "#86efac" : "#bfdbfe")};
   border-radius: 8px;
   padding: 12px 16px;
   margin-bottom: 20px;
@@ -48,7 +50,7 @@ const InfoBox = styled.div`
 
 const InfoText = styled.p`
   font-size: 0.8rem;
-  color: ${props => props.type === 'biometric' ? '#166534' : '#1e40af'};
+  color: ${(props) => (props.type === "biometric" ? "#166534" : "#1e40af")};
   margin: 0;
   line-height: 1.5;
 `;
@@ -58,14 +60,14 @@ const Divider = styled.div`
   align-items: center;
   text-align: center;
   margin: 1.5rem 0;
-  
+
   &::before,
   &::after {
-    content: '';
+    content: "";
     flex: 1;
     border-bottom: 1px solid #e5e7eb;
   }
-  
+
   span {
     padding: 0 1rem;
     color: #6b7280;
@@ -77,18 +79,18 @@ const SecondaryButton = styled(Button)`
   background: white;
   color: #374151;
   border: 1px solid #d1d5db;
-  
+
   &:hover:not(:disabled) {
     background: #f9fafb;
   }
 `;
 
 const BiometricLogin = ({ onLoginSuccess, onSwitchToPassword }) => {
-  const [identifier, setIdentifier] = useState('');
+  const [identifier, setIdentifier] = useState("");
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
   const [isAvailable, setIsAvailable] = useState(false);
-  const [biometricType, setBiometricType] = useState('');
+  const [biometricType, setBiometricType] = useState("");
 
   useEffect(() => {
     checkBiometricSupport();
@@ -96,7 +98,8 @@ const BiometricLogin = ({ onLoginSuccess, onSwitchToPassword }) => {
 
   const checkBiometricSupport = async () => {
     try {
-      const available = await BiometricService.isPlatformAuthenticatorAvailable();
+      const available =
+        await BiometricService.isPlatformAuthenticatorAvailable();
       setIsAvailable(available);
 
       if (available) {
@@ -104,46 +107,48 @@ const BiometricLogin = ({ onLoginSuccess, onSwitchToPassword }) => {
         setBiometricType(type);
       }
     } catch (err) {
-      console.error('Biometric check failed:', err);
+      console.error("Biometric check failed:", err);
       setIsAvailable(false);
     }
   };
 
   const handleBiometricLogin = async (e) => {
     e.preventDefault();
-    
+
     if (!identifier.trim()) {
-      setError('Please enter your Voter ID or email');
+      setError("Please enter your Voter ID or email");
       return;
     }
 
     setLoading(true);
-    setError('');
+    setError("");
 
     try {
       // Use BiometricService to authenticate
       const result = await BiometricService.authenticate(identifier);
-      
+
       if (result.success) {
         // Call parent success handler with user data
         onLoginSuccess(result.user);
       } else {
-        setError(result.error || 'Authentication failed');
+        setError(result.error || "Authentication failed");
       }
     } catch (err) {
-      console.error('Biometric login error:', err);
-      
+      console.error("Biometric login error:", err);
+
       // Handle specific error types
-      if (err.message.includes('not enabled')) {
-        setError('Biometric authentication not enabled for this account. Please use password login.');
-      } else if (err.message.includes('cancelled')) {
-        setError('Authentication cancelled');
-      } else if (err.message.includes('not found')) {
-        setError('User not found. Please check your Voter ID or email.');
-      } else if (err.message.includes('not available')) {
-        setError('Biometric authentication is not available on this device.');
+      if (err.message.includes("not enabled")) {
+        setError(
+          "Biometric authentication not enabled for this account. Please use password login.",
+        );
+      } else if (err.message.includes("cancelled")) {
+        setError("Authentication cancelled");
+      } else if (err.message.includes("not found")) {
+        setError("User not found. Please check your Voter ID or email.");
+      } else if (err.message.includes("not available")) {
+        setError("Biometric authentication is not available on this device.");
       } else {
-        setError(err.message || 'Authentication failed. Please try again.');
+        setError(err.message || "Authentication failed. Please try again.");
       }
     } finally {
       setLoading(false);
@@ -159,14 +164,16 @@ const BiometricLogin = ({ onLoginSuccess, onSwitchToPassword }) => {
               <AlertCircle size={48} color="#ef4444" />
             </IconWrapper>
             <Title>Biometric Not Available</Title>
-            <Subtitle>This device doesn't support biometric authentication</Subtitle>
+            <Subtitle>
+              This device doesn't support biometric authentication
+            </Subtitle>
           </LoginHeader>
 
           <Alert type="error">
             <AlertCircle size={20} />
             <span>
-              Your device doesn't support Face ID, Touch ID, or fingerprint authentication.
-              Please use password login instead.
+              Your device doesn't support Face ID, Touch ID, or fingerprint
+              authentication. Please use password login instead.
             </span>
           </Alert>
 
@@ -198,10 +205,13 @@ const BiometricLogin = ({ onLoginSuccess, onSwitchToPassword }) => {
         )}
 
         <InfoBox type="biometric">
-          <Fingerprint size={16} style={{ color: '#10b981', marginTop: '2px', flexShrink: 0 }} />
+          <Fingerprint
+            size={16}
+            style={{ color: "#10b981", marginTop: "2px", flexShrink: 0 }}
+          />
           <InfoText type="biometric">
-            <strong>Quick & Secure:</strong> Use {biometricType} for instant login. 
-            Your biometric data never leaves your device.
+            <strong>Quick & Secure:</strong> Use {biometricType} for instant
+            login. Your biometric data never leaves your device.
           </InfoText>
         </InfoBox>
 
@@ -212,7 +222,7 @@ const BiometricLogin = ({ onLoginSuccess, onSwitchToPassword }) => {
               type="text"
               value={identifier}
               onChange={(e) => setIdentifier(e.target.value)}
-              placeholder="VID12345 or email@fuoye.edu.ng"
+              placeholder="Voter ID or email"
               disabled={loading}
               required
               autoFocus
@@ -222,7 +232,9 @@ const BiometricLogin = ({ onLoginSuccess, onSwitchToPassword }) => {
           <Button type="submit" disabled={loading || !identifier.trim()}>
             {loading ? (
               <>
-                <SpinningIcon><RefreshCw size={20} /></SpinningIcon>
+                <SpinningIcon>
+                  <RefreshCw size={20} />
+                </SpinningIcon>
                 Authenticating...
               </>
             ) : (
@@ -243,7 +255,7 @@ const BiometricLogin = ({ onLoginSuccess, onSwitchToPassword }) => {
           Login with Password
         </SecondaryButton>
 
-        <div style={{ marginTop: '1.5rem', textAlign: 'center' }}>
+        <div style={{ marginTop: "1.5rem", textAlign: "center" }}>
           <StyledLink to="/register">
             Don't have an account? Register here
           </StyledLink>

@@ -1,6 +1,6 @@
-import React from 'react';
-import styled from 'styled-components';
-import { Plus, AlertTriangle, TrendingUp, Eye, FileText } from 'lucide-react';
+import React from "react";
+import styled from "styled-components";
+import { Plus, AlertTriangle, TrendingUp, Eye, FileText } from "lucide-react";
 
 const Container = styled.div`
   padding: 2rem;
@@ -60,7 +60,7 @@ const ActionIcon = styled.div`
   width: 48px;
   height: 48px;
   border-radius: 0.5rem;
-  background: linear-gradient(135deg, #167eea 0%, #164ba2 100%);
+  background: #167eea;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -118,7 +118,7 @@ const StatValue = styled.div`
 
 const StatChange = styled.div`
   font-size: 0.75rem;
-  color: ${props => props.$positive ? '#10b981' : '#ef4444'};
+  color: ${(props) => (props.$positive ? "#10b981" : "#ef4444")};
   margin-top: 0.5rem;
   display: flex;
   align-items: center;
@@ -182,20 +182,28 @@ const Badge = styled.span`
   border-radius: 9999px;
   font-size: 0.75rem;
   font-weight: 600;
-  background: ${props => {
+  background: ${(props) => {
     switch (props.$variant) {
-      case 'high': return '#fef2f2';
-      case 'medium': return '#fefce8';
-      case 'low': return '#f0fdf4';
-      default: return '#f3f4f6';
+      case "high":
+        return "#fef2f2";
+      case "medium":
+        return "#fefce8";
+      case "low":
+        return "#f0fdf4";
+      default:
+        return "#f3f4f6";
     }
   }};
-  color: ${props => {
+  color: ${(props) => {
     switch (props.$variant) {
-      case 'high': return '#b91c1c';
-      case 'medium': return '#92400e';
-      case 'low': return '#166534';
-      default: return '#1f2937';
+      case "high":
+        return "#b91c1c";
+      case "medium":
+        return "#92400e";
+      case "low":
+        return "#166534";
+      default:
+        return "#1f2937";
     }
   }};
 `;
@@ -206,12 +214,12 @@ const EmptyState = styled.div`
   color: #6b7280;
 `;
 
-const AdminDashboard = ({ 
-  statistics, 
-  results, 
-  flaggedActivities, 
+const AdminDashboard = ({
+  statistics,
+  results,
+  flaggedActivities,
   onCreateElection,
-  onManageElections
+  onManageElections,
 }) => {
   return (
     <Container>
@@ -226,7 +234,9 @@ const AdminDashboard = ({
             <Plus size={24} />
           </ActionIcon>
           <ActionTitle>Create Election</ActionTitle>
-          <ActionDescription>Start a new election with positions and candidates</ActionDescription>
+          <ActionDescription>
+            Start a new election with positions and candidates
+          </ActionDescription>
         </QuickActionCard>
 
         <QuickActionCard onClick={onManageElections}>
@@ -258,7 +268,9 @@ const AdminDashboard = ({
         <StatCard>
           <StatHeader>
             <StatLabel>Total Votes Cast</StatLabel>
-            <StatIcon><TrendingUp size={20} /></StatIcon>
+            <StatIcon>
+              <TrendingUp size={20} />
+            </StatIcon>
           </StatHeader>
           <StatValue>{statistics?.total_votes || 0}</StatValue>
           <StatChange $positive>↑ 12% from last hour</StatChange>
@@ -266,7 +278,9 @@ const AdminDashboard = ({
         <StatCard>
           <StatHeader>
             <StatLabel>Active Voters</StatLabel>
-            <StatIcon><TrendingUp size={20} /></StatIcon>
+            <StatIcon>
+              <TrendingUp size={20} />
+            </StatIcon>
           </StatHeader>
           <StatValue>{statistics?.active_voters || 0}</StatValue>
           <StatChange $positive>↑ 8% from yesterday</StatChange>
@@ -274,7 +288,9 @@ const AdminDashboard = ({
         <StatCard>
           <StatHeader>
             <StatLabel>Flagged Activities</StatLabel>
-            <StatIcon><AlertTriangle size={20} /></StatIcon>
+            <StatIcon>
+              <AlertTriangle size={20} />
+            </StatIcon>
           </StatHeader>
           <StatValue>{statistics?.flagged_activities || 0}</StatValue>
           <StatChange>Monitoring</StatChange>
@@ -282,7 +298,9 @@ const AdminDashboard = ({
         <StatCard>
           <StatHeader>
             <StatLabel>Voter Turnout</StatLabel>
-            <StatIcon><TrendingUp size={20} /></StatIcon>
+            <StatIcon>
+              <TrendingUp size={20} />
+            </StatIcon>
           </StatHeader>
           <StatValue>{statistics?.turnout_percentage || 0}%</StatValue>
           <StatChange $positive>↑ 5% from target</StatChange>
@@ -306,7 +324,7 @@ const AdminDashboard = ({
               {results.map((result, index) => (
                 <Tr key={index}>
                   <Td>{result.candidate_name}</Td>
-                  <Td>{result.party || 'Independent'}</Td>
+                  <Td>{result.party || "Independent"}</Td>
                   <Td>{result.position}</Td>
                   <Td>{result.vote_count}</Td>
                   <Td>{result.percentage}%</Td>
@@ -344,8 +362,8 @@ const AdminDashboard = ({
                   </Td>
                   <Td>{activity.description}</Td>
                   <Td>
-                    <Badge $variant={activity.resolved ? 'low' : 'medium'}>
-                      {activity.resolved ? 'Resolved' : 'Pending'}
+                    <Badge $variant={activity.resolved ? "low" : "medium"}>
+                      {activity.resolved ? "Resolved" : "Pending"}
                     </Badge>
                   </Td>
                 </Tr>

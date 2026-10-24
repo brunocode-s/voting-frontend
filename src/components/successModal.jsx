@@ -1,10 +1,17 @@
-import React, { useState, useEffect } from 'react';
-import styled, { keyframes } from 'styled-components';
-import { 
-  CheckCircle, Mail, ArrowRight, Info, Copy, RotateCcw, AlertCircle, Clock 
-} from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
-import { api } from '../service/api';
+import React, { useState, useEffect } from "react";
+import styled, { keyframes } from "styled-components";
+import {
+  CheckCircle,
+  Mail,
+  ArrowRight,
+  Info,
+  Copy,
+  RotateCcw,
+  AlertCircle,
+  Clock,
+} from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { api } from "../service/api";
 
 // Scale-in animation
 const scaleIn = keyframes`
@@ -51,7 +58,7 @@ const ModalContainer = styled.div`
 
 // Header with gradient
 const Header = styled.div`
-  background: linear-gradient(135deg, #167eea 0%, #164ba2);
+  background: #167eea;
   padding: 2rem;
   text-align: center;
 `;
@@ -148,7 +155,7 @@ const CopyFeedback = styled.span`
   position: absolute;
   top: 0.5rem;
   right: 1rem;
-  opacity: ${props => props.show ? 1 : 0};
+  opacity: ${(props) => (props.show ? 1 : 0)};
   transition: opacity 0.3s;
 `;
 
@@ -160,27 +167,33 @@ const Notification = styled.div`
   padding: 1rem;
   border-radius: 0.75rem;
   background-color: ${({ type }) => {
-    switch(type) {
-      case 'warning': return '#fef3c7';
-      case 'error': return '#fee2e2';
-      case 'info':
-      default: return '#f9fafb';
+    switch (type) {
+      case "warning":
+        return "#fef3c7";
+      case "error":
+        return "#fee2e2";
+      case "info":
+      default:
+        return "#f9fafb";
     }
   }};
   border: ${({ type }) => {
-    if (type === 'warning') return '1px solid #fcd34d';
-    if (type === 'error') return '1px solid #fecaca';
-    return 'none';
+    if (type === "warning") return "1px solid #fcd34d";
+    if (type === "error") return "1px solid #fecaca";
+    return "none";
   }};
 
   svg {
     margin-top: 0.125rem;
     flex-shrink: 0;
     color: ${({ type }) => {
-      switch(type) {
-        case 'warning': return '#b45309';
-        case 'error': return '#dc2626';
-        default: return '#2563eb';
+      switch (type) {
+        case "warning":
+          return "#b45309";
+        case "error":
+          return "#dc2626";
+        default:
+          return "#2563eb";
       }
     }};
     height: 1.25rem;
@@ -189,12 +202,15 @@ const Notification = styled.div`
 
   p:first-child {
     font-size: 0.875rem;
-    font-weight: ${({ type }) => type === 'warning' ? '500' : '400'};
+    font-weight: ${({ type }) => (type === "warning" ? "500" : "400")};
     color: ${({ type }) => {
-      switch(type) {
-        case 'warning': return '#b45309';
-        case 'error': return '#991b1b';
-        default: return '#374151';
+      switch (type) {
+        case "warning":
+          return "#b45309";
+        case "error":
+          return "#991b1b";
+        default:
+          return "#374151";
       }
     }};
     margin-bottom: 0.25rem;
@@ -203,10 +219,13 @@ const Notification = styled.div`
   p:last-child {
     font-size: 0.875rem;
     color: ${({ type }) => {
-      switch(type) {
-        case 'warning': return '#78350f';
-        case 'error': return '#7f1d1d';
-        default: return '#111827';
+      switch (type) {
+        case "warning":
+          return "#78350f";
+        case "error":
+          return "#7f1d1d";
+        default:
+          return "#111827";
       }
     }};
     line-height: 1.25rem;
@@ -271,11 +290,11 @@ const Button = styled.button`
   padding: 0.75rem 1.5rem;
   border: none;
   border-radius: 1.75rem;
-  background: ${props => {
-    if (props.variant === 'secondary') return '#e5e7eb';
-    return 'linear-gradient(to right, #167eea 0%, #164ba2)';
+  background: ${(props) => {
+    if (props.variant === "secondary") return "#e5e7eb";
+    return " #167eea ";
   }};
-  color: ${props => props.variant === 'secondary' ? '#374151' : 'white'};
+  color: ${(props) => (props.variant === "secondary" ? "#374151" : "white")};
   font-weight: 500;
   cursor: pointer;
   transition: all 0.2s;
@@ -337,14 +356,17 @@ const SuccessModal = ({ isOpen, onClose, email, voterID }) => {
   // Countdown timer for resend button
   useEffect(() => {
     if (resendCountdown > 0) {
-      const timer = setTimeout(() => setResendCountdown(resendCountdown - 1), 1000);
+      const timer = setTimeout(
+        () => setResendCountdown(resendCountdown - 1),
+        1000,
+      );
       return () => clearTimeout(timer);
     }
   }, [resendCountdown]);
 
   const copyToClipboard = (text, type) => {
     navigator.clipboard.writeText(text);
-    if (type === 'email') {
+    if (type === "email") {
       setCopiedEmail(true);
       setTimeout(() => setCopiedEmail(false), 2000);
     } else {
@@ -358,9 +380,9 @@ const SuccessModal = ({ isOpen, onClose, email, voterID }) => {
     try {
       await api.resendVerification(email);
       setResendCountdown(60);
-      alert('Verification email has been resent! Check your inbox.');
+      alert("Verification email has been resent! Check your inbox.");
     } catch (error) {
-      alert('Failed to resend email: ' + error.message);
+      alert("Failed to resend email: " + error.message);
     } finally {
       setResendLoading(false);
     }
@@ -368,7 +390,7 @@ const SuccessModal = ({ isOpen, onClose, email, voterID }) => {
 
   const handleGoToLogin = () => {
     onClose();
-    navigate('/login');
+    navigate("/login");
   };
 
   if (!isOpen) return null;
@@ -392,7 +414,7 @@ const SuccessModal = ({ isOpen, onClose, email, voterID }) => {
               <p>{voterID}</p>
               <CopyFeedback show={copiedVoterID}>Copied!</CopyFeedback>
               <CopyButton
-                onClick={() => copyToClipboard(voterID, 'voterID')}
+                onClick={() => copyToClipboard(voterID, "voterID")}
                 title="Copy Voter ID"
               >
                 <Copy size={18} />
@@ -408,7 +430,7 @@ const SuccessModal = ({ isOpen, onClose, email, voterID }) => {
               <EmailDisplay>
                 <p>{email}</p>
                 <CopyButton
-                  onClick={() => copyToClipboard(email, 'email')}
+                  onClick={() => copyToClipboard(email, "email")}
                   title="Copy email"
                 >
                   <Copy size={16} />
@@ -423,9 +445,9 @@ const SuccessModal = ({ isOpen, onClose, email, voterID }) => {
             <div>
               <p>Important: Verify Your Email</p>
               <p>
-                You MUST verify your email to activate your account. 
-                Check your inbox (and spam folder) for the verification link. 
-                The link expires in 24 hours.
+                You MUST verify your email to activate your account. Check your
+                inbox (and spam folder) for the verification link. The link
+                expires in 24 hours.
               </p>
             </div>
           </Notification>
@@ -436,7 +458,9 @@ const SuccessModal = ({ isOpen, onClose, email, voterID }) => {
               <StepNumber>1</StepNumber>
               <StepContent>
                 <p>Check Your Email</p>
-                <p>Look for email from us with subject "Verify Your FUOYE Email"</p>
+                <p>
+                  Look for email from us with subject "Verify Your FUOYE Email"
+                </p>
               </StepContent>
             </Step>
 
@@ -444,7 +468,10 @@ const SuccessModal = ({ isOpen, onClose, email, voterID }) => {
               <StepNumber>2</StepNumber>
               <StepContent>
                 <p>Click Verification Link</p>
-                <p>Click the button in the email or copy the link into your browser</p>
+                <p>
+                  Click the button in the email or copy the link into your
+                  browser
+                </p>
               </StepContent>
             </Step>
 
@@ -452,7 +479,9 @@ const SuccessModal = ({ isOpen, onClose, email, voterID }) => {
               <StepNumber>3</StepNumber>
               <StepContent>
                 <p>Receive Your Voter ID</p>
-                <p>After verification, your Voter ID will be confirmed via email</p>
+                <p>
+                  After verification, your Voter ID will be confirmed via email
+                </p>
               </StepContent>
             </Step>
 
@@ -471,9 +500,8 @@ const SuccessModal = ({ isOpen, onClose, email, voterID }) => {
             <div>
               <p>What if you don't receive the email?</p>
               <p>
-                1. Check your spam/junk folder
-                2. Wait a few minutes and check again
-                3. Use the "Resend Email" button below
+                1. Check your spam/junk folder 2. Wait a few minutes and check
+                again 3. Use the "Resend Email" button below
               </p>
             </div>
           </Notification>
@@ -493,15 +521,18 @@ const SuccessModal = ({ isOpen, onClose, email, voterID }) => {
           >
             <RotateCcw size={16} />
             {resendLoading
-              ? 'Sending...'
+              ? "Sending..."
               : resendCountdown > 0
-              ? `Resend Email (${resendCountdown}s)`
-              : 'Resend Verification Email'}
+                ? `Resend Email (${resendCountdown}s)`
+                : "Resend Verification Email"}
           </Button>
 
           {resendCountdown > 0 && (
             <CountdownTimer>
-              <Clock size={14} style={{ display: 'inline', marginRight: '4px' }} />
+              <Clock
+                size={14}
+                style={{ display: "inline", marginRight: "4px" }}
+              />
               Wait {resendCountdown}s before resending
             </CountdownTimer>
           )}
@@ -509,15 +540,14 @@ const SuccessModal = ({ isOpen, onClose, email, voterID }) => {
           {/* Footer Text */}
           <p
             style={{
-              fontSize: '0.75rem',
-              color: '#9ca3af',
-              textAlign: 'center',
+              fontSize: "0.75rem",
+              color: "#9ca3af",
+              textAlign: "center",
               margin: 0,
             }}
           >
             ✓ Save your Voter ID somewhere safe
-            <br />
-            ✓ You'll need it to login after email verification
+            <br />✓ You'll need it to login after email verification
           </p>
         </Content>
       </ModalContainer>

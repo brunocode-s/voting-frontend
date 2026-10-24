@@ -1,7 +1,23 @@
-import React from 'react';
-import styled from 'styled-components';
-import { useNavigate } from 'react-router-dom';
-import { Vote, Shield, Zap, ChevronRight, Lock, Eye, Database, AlertCircle, CheckCircle, UserCheck, BarChart3, Twitter, Github, Linkedin, Mail } from 'lucide-react';
+import React from "react";
+import styled from "styled-components";
+import { useNavigate } from "react-router-dom";
+import {
+  Vote,
+  Shield,
+  Zap,
+  ChevronRight,
+  Lock,
+  Eye,
+  Database,
+  AlertCircle,
+  CheckCircle,
+  UserCheck,
+  BarChart3,
+  Twitter,
+  Github,
+  Linkedin,
+  Mail,
+} from "lucide-react";
 
 // Hero Section
 const HeroSection = styled.section`
@@ -15,19 +31,28 @@ const HeroSection = styled.section`
   overflow: hidden;
 
   &::before {
-    content: '';
+    content: "";
     position: absolute;
     top: -50%;
     right: -50%;
     width: 100%;
     height: 100%;
-    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    background: radial-gradient(
+      circle,
+      rgba(255, 255, 255, 0.1) 0%,
+      transparent 70%
+    );
     animation: pulse 8s ease-in-out infinite;
   }
 
   @keyframes pulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.1); }
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.1);
+    }
   }
 `;
 
@@ -144,8 +169,13 @@ const FloatingCard = styled.div`
   animation: float 6s ease-in-out infinite;
 
   @keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-20px); }
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
   }
 `;
 
@@ -159,7 +189,7 @@ const CardHeader = styled.div`
 const IconBox = styled.div`
   width: 60px;
   height: 60px;
-  background: linear-gradient(135deg, #167eea 0%, #164ba2 100%);
+  background: #167eea;
   border-radius: 1rem;
   display: flex;
   align-items: center;
@@ -182,14 +212,14 @@ const StatGrid = styled.div`
 
 const Stat = styled.div`
   text-align: center;
-  
+
   h4 {
     font-size: 2rem;
     font-weight: 800;
     color: #167eea;
     margin-bottom: 0.25rem;
   }
-  
+
   p {
     font-size: 0.875rem;
     color: #6b7280;
@@ -285,7 +315,7 @@ const StepsContainer = styled.div`
 
   @media (min-width: 968px) {
     &::before {
-      content: '';
+      content: "";
       position: absolute;
       top: 60px;
       left: 15%;
@@ -388,7 +418,7 @@ const SecurityText = styled.div`
     color: #1f2937;
     margin-bottom: 0.25rem;
   }
-  
+
   p {
     font-size: 0.875rem;
     color: #6b7280;
@@ -425,13 +455,13 @@ const Metric = styled.div`
   padding: 1.5rem;
   border-radius: 1rem;
   border: 1px solid rgba(255, 255, 255, 0.2);
-  
+
   h4 {
     font-size: 2rem;
     font-weight: 800;
     margin-bottom: 0.5rem;
   }
-  
+
   p {
     font-size: 0.875rem;
     opacity: 0.9;
@@ -464,7 +494,7 @@ const Logo = styled.div`
   align-items: center;
   gap: 0.75rem;
   margin-bottom: 1rem;
-  
+
   h3 {
     font-size: 1.5rem;
     font-weight: 800;
@@ -522,7 +552,6 @@ const FooterLink = styled.button`
   cursor: pointer;
 `;
 
-
 const FooterBottom = styled.div`
   padding-top: 2rem;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -562,84 +591,98 @@ const LegalLinks = styled.div`
 // ==================== MAIN COMPONENT ====================
 
 const Landing = ({ onGetStarted }) => {
-    const navigate = useNavigate();
+  const navigate = useNavigate();
   const features = [
     {
       icon: <Shield size={32} />,
-      title: 'ML Fraud Detection',
-      description: 'Advanced machine learning algorithms analyze voting patterns in real-time to detect and prevent fraudulent activities.'
+      title: "ML Fraud Detection",
+      description:
+        "Advanced machine learning algorithms analyze voting patterns in real-time to detect and prevent fraudulent activities.",
     },
     {
       icon: <Zap size={32} />,
-      title: 'Real-Time Processing',
-      description: 'Instant vote processing and results with sub-second latency. See election results update live as votes come in.'
+      title: "Real-Time Processing",
+      description:
+        "Instant vote processing and results with sub-second latency. See election results update live as votes come in.",
     },
     {
       icon: <Eye size={32} />,
-      title: 'Complete Transparency',
-      description: 'Full audit trail of all voting activities with detailed analytics and monitoring dashboards for administrators.'
+      title: "Complete Transparency",
+      description:
+        "Full audit trail of all voting activities with detailed analytics and monitoring dashboards for administrators.",
     },
     {
       icon: <Lock size={32} />,
-      title: 'End-to-End Encryption',
-      description: 'Military-grade encryption protects your vote from submission to storage, ensuring complete privacy and security.'
+      title: "End-to-End Encryption",
+      description:
+        "Military-grade encryption protects your vote from submission to storage, ensuring complete privacy and security.",
     },
     {
       icon: <CheckCircle size={32} />,
-      title: 'Verified Integrity',
-      description: 'Each vote is cryptographically verified and cannot be altered or deleted once cast, maintaining election integrity.'
+      title: "Verified Integrity",
+      description:
+        "Each vote is cryptographically verified and cannot be altered or deleted once cast, maintaining election integrity.",
     },
     {
       icon: <BarChart3 size={32} />,
-      title: 'Analytics Dashboard',
-      description: 'Comprehensive analytics and reporting tools provide deep insights into voter turnout and election statistics.'
-    }
+      title: "Analytics Dashboard",
+      description:
+        "Comprehensive analytics and reporting tools provide deep insights into voter turnout and election statistics.",
+    },
   ];
 
   const steps = [
     {
       icon: <UserCheck size={48} />,
-      title: 'Register',
-      description: 'Create your secure voter account with verified credentials and unique voter ID.'
+      title: "Register",
+      description:
+        "Create your secure voter account with verified credentials and unique voter ID.",
     },
     {
       icon: <Vote size={48} />,
-      title: 'Cast Vote',
-      description: 'Select your candidate and submit your vote through our encrypted platform.'
+      title: "Cast Vote",
+      description:
+        "Select your candidate and submit your vote through our encrypted platform.",
     },
     {
       icon: <Shield size={48} />,
-      title: 'Verify',
-      description: 'Our ML system validates your vote and checks for any fraudulent activity.'
+      title: "Verify",
+      description:
+        "Our ML system validates your vote and checks for any fraudulent activity.",
     },
     {
       icon: <CheckCircle size={48} />,
-      title: 'Confirm',
-      description: 'Receive instant confirmation and track your vote in the transparent ledger.'
-    }
+      title: "Confirm",
+      description:
+        "Receive instant confirmation and track your vote in the transparent ledger.",
+    },
   ];
 
   const securityFeatures = [
     {
       icon: <Lock size={24} />,
-      title: 'End-to-End Encryption',
-      description: 'Military-grade 256-bit encryption protects every vote from submission to storage.'
+      title: "End-to-End Encryption",
+      description:
+        "Military-grade 256-bit encryption protects every vote from submission to storage.",
     },
     {
       icon: <Eye size={24} />,
-      title: 'Real-Time Monitoring',
-      description: 'Continuous surveillance detects suspicious patterns and prevents fraud attempts.'
+      title: "Real-Time Monitoring",
+      description:
+        "Continuous surveillance detects suspicious patterns and prevents fraud attempts.",
     },
     {
       icon: <Database size={24} />,
-      title: 'Immutable Records',
-      description: 'Blockchain-inspired ledger ensures votes cannot be altered or deleted.'
+      title: "Immutable Records",
+      description:
+        "Blockchain-inspired ledger ensures votes cannot be altered or deleted.",
     },
     {
       icon: <AlertCircle size={24} />,
-      title: 'Anomaly Detection',
-      description: 'AI algorithms identify unusual voting patterns and flag potential fraud.'
-    }
+      title: "Anomaly Detection",
+      description:
+        "AI algorithms identify unusual voting patterns and flag potential fraud.",
+    },
   ];
 
   return (
@@ -652,21 +695,18 @@ const Landing = ({ onGetStarted }) => {
               <Shield size={16} />
               <span>Secured by Machine Learning</span>
             </Badge>
-            <Heading>
-              Democracy Powered by Advanced Technology
-            </Heading>
+            <Heading>Democracy Powered by Advanced Technology</Heading>
             <Subheading>
-              Experience the future of secure voting with our ML-powered fraud detection system. 
-              Every vote counts, and we ensure each one is legitimate.
+              Experience the future of secure voting with our ML-powered fraud
+              detection system. Every vote counts, and we ensure each one is
+              legitimate.
             </Subheading>
             <ButtonGroup>
-              <PrimaryButton onClick={() => navigate('/login')}>
+              <PrimaryButton onClick={() => navigate("/login")}>
                 Start Voting
                 <ChevronRight size={20} />
               </PrimaryButton>
-              <SecondaryButton href="#features">
-                Learn More
-              </SecondaryButton>
+              <SecondaryButton href="#features">Learn More</SecondaryButton>
             </ButtonGroup>
           </TextContent>
 
@@ -678,10 +718,12 @@ const Landing = ({ onGetStarted }) => {
                 </IconBox>
                 <div>
                   <CardTitle>Live Election</CardTitle>
-                  <p style={{ color: '#6b7280', fontSize: '0.875rem' }}>Real-time Monitoring</p>
+                  <p style={{ color: "#6b7280", fontSize: "0.875rem" }}>
+                    Real-time Monitoring
+                  </p>
                 </div>
               </CardHeader>
-              
+
               <StatGrid>
                 <Stat>
                   <h4>99.9%</h4>
@@ -707,7 +749,8 @@ const Landing = ({ onGetStarted }) => {
           <SectionHeader>
             <SectionTitle>Powered by Advanced Technology</SectionTitle>
             <SectionSubtitle>
-              Our platform combines cutting-edge security with ease of use to deliver a voting experience you can trust.
+              Our platform combines cutting-edge security with ease of use to
+              deliver a voting experience you can trust.
             </SectionSubtitle>
           </SectionHeader>
 
@@ -754,8 +797,9 @@ const Landing = ({ onGetStarted }) => {
             <SecurityTextContent>
               <SectionTitle>Security You Can Trust</SectionTitle>
               <Description>
-                Our multi-layered security approach combines cutting-edge technology with proven 
-                cryptographic methods to ensure your vote remains private, secure, and tamper-proof.
+                Our multi-layered security approach combines cutting-edge
+                technology with proven cryptographic methods to ensure your vote
+                remains private, secure, and tamper-proof.
               </Description>
 
               <SecurityList>
@@ -811,8 +855,9 @@ const Landing = ({ onGetStarted }) => {
                 <h3>VoteSecure</h3>
               </Logo>
               <BrandDescription>
-                Empowering democracy through secure, transparent, and ML-powered voting technology. 
-                Your voice matters, and we ensure it's heard safely.
+                Empowering democracy through secure, transparent, and ML-powered
+                voting technology. Your voice matters, and we ensure it's heard
+                safely.
               </BrandDescription>
               <SocialLinks>
                 <SocialLink href="#" aria-label="Twitter">
@@ -833,30 +878,54 @@ const Landing = ({ onGetStarted }) => {
             <FooterColumn>
               <ColumnTitle>Product</ColumnTitle>
               <FooterLinks>
-                <li><FooterLink href="#features">Features</FooterLink></li>
-                <li><FooterLink href="#security">Security</FooterLink></li>
-                <li><FooterLink href="#how-it-works">How It Works</FooterLink></li>
-                <li><FooterLink onClick={onGetStarted}>Get Started</FooterLink></li>
+                <li>
+                  <FooterLink href="#features">Features</FooterLink>
+                </li>
+                <li>
+                  <FooterLink href="#security">Security</FooterLink>
+                </li>
+                <li>
+                  <FooterLink href="#how-it-works">How It Works</FooterLink>
+                </li>
+                <li>
+                  <FooterLink onClick={onGetStarted}>Get Started</FooterLink>
+                </li>
               </FooterLinks>
             </FooterColumn>
 
             <FooterColumn>
               <ColumnTitle>Resources</ColumnTitle>
               <FooterLinks>
-                <li><FooterLink href="#">Documentation</FooterLink></li>
-                <li><FooterLink href="#">API Reference</FooterLink></li>
-                <li><FooterLink href="#">Support</FooterLink></li>
-                <li><FooterLink href="#">Blog</FooterLink></li>
+                <li>
+                  <FooterLink href="#">Documentation</FooterLink>
+                </li>
+                <li>
+                  <FooterLink href="#">API Reference</FooterLink>
+                </li>
+                <li>
+                  <FooterLink href="#">Support</FooterLink>
+                </li>
+                <li>
+                  <FooterLink href="#">Blog</FooterLink>
+                </li>
               </FooterLinks>
             </FooterColumn>
 
             <FooterColumn>
               <ColumnTitle>Company</ColumnTitle>
               <FooterLinks>
-                <li><FooterLink href="#">About Us</FooterLink></li>
-                <li><FooterLink href="#">Careers</FooterLink></li>
-                <li><FooterLink href="#">Contact</FooterLink></li>
-                <li><FooterLink href="#">Partners</FooterLink></li>
+                <li>
+                  <FooterLink href="#">About Us</FooterLink>
+                </li>
+                <li>
+                  <FooterLink href="#">Careers</FooterLink>
+                </li>
+                <li>
+                  <FooterLink href="#">Contact</FooterLink>
+                </li>
+                <li>
+                  <FooterLink href="#">Partners</FooterLink>
+                </li>
               </FooterLinks>
             </FooterColumn>
           </FooterContent>

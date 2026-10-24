@@ -81,10 +81,10 @@ const Divider = styled.div`
 `;
 
 const BiometricButton = styled(Button)`
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  background: #10b981);
 
   &:hover:not(:disabled) {
-    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    background: #059669;
   }
 `;
 

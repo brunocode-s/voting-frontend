@@ -1,26 +1,31 @@
-import React, { useState } from 'react';
-import { Routes, Route, Navigate, useNavigate } from 'react-router-dom';
-import { GlobalStyle } from './styles/GlobalStyles';
-import Layout from './components/layout';
-import Landing from './components/landing/landing';
-import LoginContainer from './components/auth/loginContainer';
-import RegisterView from './components/auth/registerView';
-import VerifyEmailView from './components/auth/verifyEmailView';
-import VotingView from './components/voting/votingView';
-import AdminDashboard from './components/admin/adminDashboard';
-import ElectionsManager from './components/admin/electionsManager';
-import ElectionCreator from './components/admin/electionCreator';
-import ProfileView from './components/profile/profileView';
-import { useAuth } from './context/authContext';
-// import { useVoting } from './hooks/useVoting';
-import { useAdminData } from './hooks/useAdminData';
+import React, { useState } from "react";
+import { Routes, Route, Navigate, useNavigate } from "react-router-dom";
+import { GlobalStyle } from "./styles/GlobalStyles";
+import Layout from "./components/layout";
+import Landing from "./components/landing/landing";
+import LoginContainer from "./components/auth/loginContainer";
+import RegisterView from "./components/auth/registerView";
+import VerifyEmailView from "./components/auth/verifyEmailView";
+import VotingView from "./components/voting/votingView";
+import AdminDashboard from "./components/admin/adminDashboard";
+import ElectionsManager from "./components/admin/electionsManager";
+import ElectionCreator from "./components/admin/electionCreator";
+import ProfileView from "./components/profile/profileView";
+import { useAuth } from "./context/authContext";
+import { useAdminData } from "./hooks/useAdminData";
+import AuditLogs from "./components/admin/auditLogs";
+import ResultsAnalytics from "./components/admin/resultsAnalytics";
+import fraudDetection from "./components/admin/fraudDetection";
+// Auth pages (password reset + resend verification)
+import { ResendVerificationView } from "./components/auth/ResendVerificationView";
+import { ForgotPasswordView } from "./components/auth/ForgotPasswordView";
+import { ResetPasswordView } from "./components/auth/ResetPasswordView";
 
 const App = () => {
   const navigate = useNavigate();
   const [isCreatorOpen, setIsCreatorOpen] = useState(false);
   const [editingElection, setEditingElection] = useState(null);
 
-  // Auth hook
   const {
     currentUser,
     userRole,
@@ -33,38 +38,16 @@ const App = () => {
     handleLogout,
   } = useAuth();
 
-  // Voting hook
-  // const {
-  //   candidates,
-  //   selectedCandidate,
-  //   setSelectedCandidate,
-  //   hasVoted,
-  //   handleVote,
-  //   loading: votingLoading,
-  //   error: votingError,
-  //   resetVoting,
-  // } = useVoting(userRole, currentUser?.has_voted);
+  const { statistics, flaggedActivities, results } = useAdminData(userRole);
 
-  // Admin data hook
-  const {
-    statistics,
-    flaggedActivities,
-    results,
-  } = useAdminData(userRole);
-
-  // Handle creating new election
   const handleCreateElection = () => {
     setEditingElection(null);
     setIsCreatorOpen(true);
   };
-
-  // Handle editing existing election
-  const handleEditElection = (election) => {
-    setEditingElection(election);
+  const handleEditElection = (e) => {
+    setEditingElection(e);
     setIsCreatorOpen(true);
   };
-
-  // Handle election created/updated successfully
   const handleElectionSuccess = () => {
     setIsCreatorOpen(false);
     setEditingElection(null);
@@ -74,14 +57,17 @@ const App = () => {
     <>
       <GlobalStyle />
       <Routes>
-        {/* Public Routes - No Layout */}
+        {/* ── Public routes (no layout) ─────────────────────────── */}
         <Route path="/" element={<Landing />} />
 
         <Route
           path="/login"
           element={
             currentUser ? (
-              <Navigate to={userRole === 'admin' ? '/dashboard' : '/vote'} replace />
+              <Navigate
+                to={userRole === "admin" ? "/dashboard" : "/vote"}
+                replace
+              />
             ) : (
               <LoginContainer />
             )
@@ -92,7 +78,10 @@ const App = () => {
           path="/register"
           element={
             currentUser ? (
-              <Navigate to={userRole === 'admin' ? '/dashboard' : '/vote'} replace />
+              <Navigate
+                to={userRole === "admin" ? "/dashboard" : "/vote"}
+                replace
+              />
             ) : (
               <RegisterView
                 registerForm={registerForm}
@@ -106,9 +95,18 @@ const App = () => {
           }
         />
 
+        {/* Email verification */}
         <Route path="/verify-email" element={<VerifyEmailView />} />
 
-        {/* Protected Routes - With Layout */}
+        {/* Password reset flow */}
+        <Route
+          path="/resend-verification"
+          element={<ResendVerificationView />}
+        />
+        <Route path="/forgot-password" element={<ForgotPasswordView />} />
+        <Route path="/reset-password" element={<ResetPasswordView />} />
+
+        {/* ── Protected voter routes ────────────────────────────── */}
         <Route
           path="/profile"
           element={
@@ -127,7 +125,7 @@ const App = () => {
           element={
             !currentUser ? (
               <Navigate to="/login" replace />
-            ) : userRole !== 'voter' ? (
+            ) : userRole !== "voter" ? (
               <Navigate to="/dashboard" replace />
             ) : (
               <Layout>
@@ -140,13 +138,13 @@ const App = () => {
           }
         />
 
-        {/* Admin Routes - With Layout */}
+        {/* ── Admin routes ──────────────────────────────────────── */}
         <Route
           path="/dashboard"
           element={
             !currentUser ? (
               <Navigate to="/login" replace />
-            ) : userRole !== 'admin' ? (
+            ) : userRole !== "admin" ? (
               <Navigate to="/vote" replace />
             ) : (
               <Layout>
@@ -156,7 +154,7 @@ const App = () => {
                   flaggedActivities={flaggedActivities}
                   handleLogout={handleLogout}
                   onCreateElection={handleCreateElection}
-                  onManageElections={() => navigate('/elections')}
+                  onManageElections={() => navigate("/elections")}
                 />
               </Layout>
             )
@@ -168,7 +166,7 @@ const App = () => {
           element={
             !currentUser ? (
               <Navigate to="/login" replace />
-            ) : userRole !== 'admin' ? (
+            ) : userRole !== "admin" ? (
               <Navigate to="/vote" replace />
             ) : (
               <Layout>
@@ -190,7 +188,7 @@ const App = () => {
           }
         />
 
-        {/* Placeholder routes for future implementation */}
+        {/* ── Placeholder routes ────────────────────────────────── */}
         <Route
           path="/results"
           element={
@@ -198,9 +196,9 @@ const App = () => {
               <Navigate to="/login" replace />
             ) : (
               <Layout>
-                <div style={{ padding: '2rem' }}>
+                <div style={{ padding: "2rem" }}>
                   <h1>Election Results</h1>
-                  <p>Results page coming soon...</p>
+                  <p>Coming soon…</p>
                 </div>
               </Layout>
             )
@@ -212,13 +210,13 @@ const App = () => {
           element={
             !currentUser ? (
               <Navigate to="/login" replace />
-            ) : userRole !== 'admin' ? (
+            ) : userRole !== "admin" ? (
               <Navigate to="/vote" replace />
             ) : (
               <Layout>
-                <div style={{ padding: '2rem' }}>
+                <div style={{ padding: "2rem" }}>
                   <h1>Fraud Detection</h1>
-                  <p>Fraud detection page coming soon...</p>
+                  <p>Coming soon…</p>
                 </div>
               </Layout>
             )
@@ -230,14 +228,26 @@ const App = () => {
           element={
             !currentUser ? (
               <Navigate to="/login" replace />
-            ) : userRole !== 'admin' ? (
+            ) : userRole !== "admin" ? (
               <Navigate to="/vote" replace />
             ) : (
               <Layout>
-                <div style={{ padding: '2rem' }}>
-                  <h1>Audit Logs</h1>
-                  <p>Audit logs page coming soon...</p>
-                </div>
+                <AuditLogs />
+              </Layout>
+            )
+          }
+        />
+
+        <Route
+          path="/resultsanalytics"
+          element={
+            !currentUser ? (
+              <Navigate to="/login" replace />
+            ) : userRole !== "admin" ? (
+              <Navigate to="/vote" replace />
+            ) : (
+              <Layout>
+                <ResultsAnalytics />
               </Layout>
             )
           }
@@ -250,16 +260,16 @@ const App = () => {
               <Navigate to="/login" replace />
             ) : (
               <Layout>
-                <div style={{ padding: '2rem' }}>
+                <div style={{ padding: "2rem" }}>
                   <h1>Settings</h1>
-                  <p>Settings page coming soon...</p>
+                  <p>Coming soon…</p>
                 </div>
               </Layout>
             )
           }
         />
 
-        {/* 404 Route */}
+        {/* 404 */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </>
